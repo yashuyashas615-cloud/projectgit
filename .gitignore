@@ -1,0 +1,9 @@
+# Python bytecode and local virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local SQLite database (created automatically when the app runs)
+/student-management-system/database/students.db
+/database/students.db

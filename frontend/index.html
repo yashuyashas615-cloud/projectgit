@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#155eef">
+  <title>Student Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/frontend/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Student Management System home">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span>Student<span class="brand-light">Desk</span></span>
+    </a>
+    <span class="topbar-label">STUDENT MANAGEMENT SYSTEM</span>
+  </header>
+
+  <main class="page-shell">
+    <section class="page-heading" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">CAMPUS DIRECTORY</p>
+        <h1 id="page-title">Student Information</h1>
+        <p class="page-description">Keep student records organized in one place.</p>
+      </div>
+      <div class="record-counter" aria-live="polite">
+        <span class="counter-dot" aria-hidden="true"></span>
+        <span><strong id="student-count">0</strong> students</span>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Manage student records">
+      <aside class="form-panel" aria-labelledby="form-title">
+        <div class="panel-heading">
+          <div class="heading-icon" aria-hidden="true">+</div>
+          <div>
+            <h2 id="form-title">Add a student</h2>
+            <p>Enter the student's details below.</p>
+          </div>
+        </div>
+
+        <form id="student-form">
+          <label for="student-name">Student name</label>
+          <input id="student-name" name="name" type="text" placeholder="e.g. Asha Rao" maxlength="100" required>
+
+          <label for="student-usn">USN</label>
+          <input id="student-usn" name="usn" type="text" placeholder="e.g. 1AB23CS001" maxlength="30" required>
+
+          <label for="student-email">Email</label>
+          <input id="student-email" name="email" type="email" placeholder="name@example.com" maxlength="120" required>
+
+          <label for="student-department">Department</label>
+          <input id="student-department" name="department" type="text" placeholder="e.g. Computer Science" maxlength="80" required>
+
+          <label for="student-semester">Semester</label>
+          <select id="student-semester" name="semester" required>
+            <option value="" disabled selected>Select semester</option>
+            <option value="1">Semester 1</option>
+            <option value="2">Semester 2</option>
+            <option value="3">Semester 3</option>
+            <option value="4">Semester 4</option>
+            <option value="5">Semester 5</option>
+            <option value="6">Semester 6</option>
+            <option value="7">Semester 7</option>
+            <option value="8">Semester 8</option>
+          </select>
+
+          <label for="student-phone">Phone number</label>
+          <input id="student-phone" name="phone" type="tel" placeholder="e.g. +91 98765 43210" maxlength="20" required>
+
+          <p id="form-message" class="form-message" role="alert" aria-live="polite"></p>
+          <div class="form-actions">
+            <button class="button button-primary" id="submit-button" type="submit">Add student</button>
+            <button class="button button-secondary hidden" id="cancel-edit" type="button">Cancel</button>
+          </div>
+        </form>
+      </aside>
+
+      <section class="directory-panel" aria-labelledby="directory-title">
+        <div class="directory-heading">
+          <div>
+            <p class="eyebrow">YOUR RECORDS</p>
+            <h2 id="directory-title">Student directory</h2>
+          </div>
+          <label class="search-box" for="student-search">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input id="student-search" type="search" placeholder="Search students..." autocomplete="off">
+          </label>
+        </div>
+
+        <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Student</th>
+                <th scope="col">USN</th>
+                <th scope="col">Department</th>
+                <th scope="col">Semester</th>
+                <th scope="col">Phone</th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="student-list"></tbody>
+          </table>
+          <div id="empty-state" class="empty-state">
+            <div class="empty-icon" aria-hidden="true">S</div>
+            <h3>No students yet</h3>
+            <p>Add a student using the form to get started.</p>
+          </div>
+          <div id="no-results" class="empty-state hidden">
+            <h3>No matching students</h3>
+            <p>Try a different name, USN, email, or department.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+    <footer class="page-footer">Student records are saved locally in the project database.</footer>
+  </main>
+
+  <script src="/frontend/script.js" defer></script>
+</body>
+</html>
