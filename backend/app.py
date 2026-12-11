@@ -9,7 +9,7 @@ from flask import Flask, jsonify, request, send_from_directory
 from backend.database import add_student, delete_student, get_all_students, get_student, init_db, update_student
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-FRONTEND_DIR = PROJECT_ROOT / "frontend"
+FRONTEND_DIR = PROJECT_ROOT / "public"
 app = Flask(__name__, static_folder=str(FRONTEND_DIR), static_url_path="/frontend")
 
 
